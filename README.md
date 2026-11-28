@@ -12,12 +12,10 @@ Projet de clustering non supervisé qui utilise l'algorithme K-Means afin de reg
 
 * [Présentation](#-présentation)
 * [Prérequis](#-prérequis)
-* [Build](#-build)
-* [Installation des dépendances](#-installation-des-dependances)
-* [Exécution](#-exécution)
 * [Processus du programme](#-processus-du-programme)
 * [Résultats](#-résultats)
-* [Connexion aux conteneurs](#-connexion-aux-conteneurs)
+* [Prérequis](#-prérequis)
+* [Exécution](#-exécution)
 * [Documentation](#-documentation)
 * [Nettoyage](#-nettoyage)
 
