@@ -12,9 +12,9 @@ Projet de clustering non supervisé qui utilise l'algorithme K-Means afin de reg
 
 * [Présentation](#-présentation)
 * [Processus du programme](#-processus-du-programme)
-* [Résultats](#-résultats)
 * [Prérequis](#-prérequis)
 * [Exécution](#-exécution)
+* [Résultats](#-résultats)
 * [Documentation](#-documentation)
 * [Nettoyage](#-nettoyage)
 
@@ -77,19 +77,6 @@ Enfin, il visualise les résultats afin d'analyser la répartition et la sépara
 
 ---
 
-## 🏆​ Résultats
-
-Le programme permet d'obtenir une **segmentation automatique de la clientèle** en plusieurs groupes selon leur fréquence de transaction et leur valeur monétaire.
-
-Les résultats permettent notamment de :
-
-* Identifier le **nombre pertinent de clusters `k`** à l'aide de la méthode du coude.
-* Regrouper les clients présentant des **comportements similaires** grâce à l'algorithme K-Means.
-* Attribuer un **statut à chaque groupe de clients** (par exemple : Argent, Or, Platine).
-* Visualiser les différents segments afin de faciliter leur **analyse et leur interprétation**.
-
----
-
 ## 🚩 Prérequis
 
 ### 1. Installation l'environnement et des dépendances:
@@ -130,6 +117,19 @@ Une fois l'environnement virtuel activé et les dépendances installées, lancez
 ```bash
 python3 src/main.py
 ```
+
+---
+
+## 🏆​ Résultats
+
+Le programme permet d'obtenir une **segmentation automatique de la clientèle** en plusieurs groupes selon leur fréquence de transaction et leur valeur monétaire.
+
+Les résultats permettent notamment de :
+
+* Identifier le **nombre pertinent de clusters `k`** à l'aide de la méthode du coude.
+* Regrouper les clients présentant des **comportements similaires** grâce à l'algorithme K-Means.
+* Attribuer un **statut à chaque groupe de clients** (par exemple : Argent, Or, Platine).
+* Visualiser les différents segments afin de faciliter leur **analyse et leur interprétation**.
 
 ---
 
