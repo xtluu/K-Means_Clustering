@@ -11,7 +11,6 @@ Projet de clustering non supervisé qui utilise l'algorithme K-Means afin de reg
 ## 📖 Table des matières
 
 * [Présentation](#-présentation)
-* [Prérequis](#-prérequis)
 * [Processus du programme](#-processus-du-programme)
 * [Résultats](#-résultats)
 * [Prérequis](#-prérequis)
