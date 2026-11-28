@@ -1,8 +1,13 @@
 all:
-	@echo "make config       # Génère les fichiers de configuration"
-	@echo "make requirements # Installe les dépendances"
-	@echo "make up           # Démarre PostgreSQL et pgAdmin"
-	@echo "make clean        # Arrête/supprime l'environnement"
+	@echo "1. make setup  # Installe l'environnement"
+	@echo "2. make up     # Démarre PostgreSQL et pgAdmin"
+	@echo "3. make clean  # Arrête/supprime l'environnement"
+
+setup:
+	@echo "make config"
+	@echo "python3 -m venv myenv"
+	@echo "source myenv/bin/activate"
+	@echo "make requirements"
 
 config:
 	@./config/setup.sh
@@ -17,9 +22,6 @@ up:
 down:
 	@docker compose -f ./config/docker-compose.yml down
 
-connect:
-	docker exec -ti postgres psql -U xuluu -d piscineds -h localhost -W
-
 remove_containers:
 	@docker stop $$(docker ps -qa)
 	@docker rm -f $$(docker ps -aq)
@@ -33,6 +35,6 @@ remove_config:
 	@rm -f ./config/.env
 	@rm -f ./config/database.init
 
-clean: remove_myenv remove_containers remove_config
+clean: remove_config remove_myenv remove_containers
 
-.PHONY: config requirements up down connect remove_containers remove_myenv remove_config clean
+.PHONY: all setup config requirements up down remove_containers remove_myenv remove_config clean

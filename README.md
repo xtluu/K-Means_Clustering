@@ -34,110 +34,9 @@ La segmentation est basée principalement sur deux critères :
 
 ### ✨ Points clés
 
-* Utiliser un **environnement virtuel Python** afin d'isoler les dépendances du projet.
-* Utiliser les conteneurs **PostgreSQL** et **pgAdmin** pour la gestion et l'administration de la base de données.
 * Utiliser la **méthode du coude** (*Elbow Method*) afin de déterminer le nombre optimal de clusters `k`.
 * Appliquer l'algorithme des **k-moyennes (K-Means)** pour regrouper les clients présentant des comportements similaires.
 * Identifier les différents **segments de clientèle** à partir des résultats du clustering.
-
----
-
-## 🚩 Prérequis
-
-### 1. Logiciels / bibliothèques
-
-Le projet nécessite les logiciels et bibliothèques suivants :
-
-| Logiciel / Bibliothèque     | Version minimale | Utilisation dans le projet                                 |
-| --------------------------- | ---------------: | ---------------------------------------------------------- |
-| **Python**                  |         `3.10.2` | Langage principal du projet                                |
-| **pandas**                  |          `2.3.3` | Manipulation et analyse des données                        |
-| **NumPy**                   |          `2.2.6` | Calcul numérique et manipulation des données               |
-| **scikit-learn**            |          `1.7.2` | Standardisation des données et algorithme K-Means          |
-| **SQLAlchemy**              |         `2.0.52` | Connexion et interaction avec PostgreSQL                   |
-| **psycopg2-binary**         |         `2.9.12` | Connexion Python à PostgreSQL                              |
-| **Matplotlib**              |         `3.10.9` | Visualisation des données et des clusters                  |
-| **PyQt5**                   |        `5.15.11` | Interface graphique de l'application                       |
-| **Docker / Docker Compose** |         `29.6.2` | Conteneurisation de PostgreSQL et pgAdmin                  |
-| **pgAdmin4**                 |           `9.16` | Administration et gestion de la base de données PostgreSQL |
-| **PostgreSQL**              |             `17` | Stockage des données clients                               |
-
-### 2. Fichiers de configuration
-
-⚠️ Le projet nécessite les fichiers de configuration suivants :
-
-| Fichier         | Utilisation dans le projet                                                          |
-| --------------- | ----------------------------------------------------------------------------------- |
-| `.env`          | Contient les variables d’environnement utilisées par les conteneurs.                |
-| `database.init` | Contient les informations nécessaires à la connexion au serveur de base de données. |
-
-#### Configuration automatique :
-
-Pour générer automatiquement les fichiers de configuration, exécutez :
-
-```bash
-make config
-```
-
-#### Configuration manuelle :
-
-Vous pouvez également créer les fichiers manuellement à partir des exemples fournis :
-
-```bash
-cp -f config/.env.example config/.env
-cp -f config/database.init.example config/database.init
-```
-
-Après cette étape, vérifiez et adaptez les valeurs de configuration dans les fichiers .env et database.init si nécessaire.
-
----
-
-## 🧩 Build
-
-### 1. Créer l'environnement virtuel Python
-
-```bash
-# Créez un environnement virtuel Python nommé `myenv`
-python3 -m venv myenv
-
-# Activez l'environnement virtuel
-source myenv/bin/activate
-```
-
-### 2. Construire et démarrer les conteneurs PostgreSQL et pgAdmin
-
-```bash
-make up
-```
-
----
-
-## 📦 Installation des dépendances
-
-Pour installer les dépendances Python du projet, exécutez :
-
-```bash
-make requirements
-```
-
-### Installation manuelle :
-
-Vous pouvez également installer les dépendances directement avec pip :
-
-```bash
-pip install --upgrade pip
-pip install -r ./config/requirements.txt
-```
-
----
-
-## 🚀 Exécution
-
-Une fois l'environnement virtuel activé et les dépendances installées, lancez le programme avec :
-
-```bash
-python3 src/main.py
-```
 
 ---
 
@@ -194,66 +93,46 @@ Les résultats permettent notamment de :
 
 ---
 
-## 🔌 Connexion aux conteneurs
+## 🚩 Prérequis
 
-### 1. Conteneur PostgreSQL
-
-Pour vous connecter directement à la base de données PostgreSQL à partir du conteneur, utilisez :
+### 1. Installation l'environnement et des dépendances:
 
 ```bash
-docker exec -ti postgres psql -U user_name -d postgres -h localhost -W
+# Générer les fichiers de configuration
+make config
+
+# Installation l'environnement
+python3 -m venv myenv
+source myenv/bin/activate
+
+# Installation des dépendances
+make requirements
 ```
 
-> Remplacez `user_name` par la valeur définie dans `POSTGRES_USER`.
+### 2. Configuration des variables d’environnement 
 
-Pour quitter le client PostgreSQL :
+⚠️ Le projet nécessite les fichiers de configuration suivants:
+
+| Fichier         | Utilisation dans le projet                                                          |
+| --------------- | ----------------------------------------------------------------------------------- |
+| `.env`          | Contient les variables d’environnement utilisées par les conteneurs.                |
+| `database.init` | Contient les informations nécessaires à la connexion au serveur de base de données. |
+
+### 3. Construire et démarrer les conteneurs PostgreSQL et pgAdmin
 
 ```bash
-exit
+make up
 ```
 
-### 2. pgAdmin
+---
 
-#### 2.1 Accéder à pgAdmin
+## 🚀 Exécution
 
-Ouvrez votre navigateur et accédez à :
+Une fois l'environnement virtuel activé et les dépendances installées, lancez le programme avec :
 
-```text
-http://localhost:8080
+```bash
+python3 src/main.py
 ```
-
-#### 2.2 Se connecter à pgAdmin
-
-Utilisez les valeurs définies dans les variables d'environnement suivantes :
-
-```text
-PGADMIN_DEFAULT_EMAIL
-PGADMIN_DEFAULT_PASSWORD
-```
-
-#### 2.3 Ajouter le serveur PostgreSQL
-
-Dans pgAdmin :
-
-**Add New Server** → **General**
-
-Renseignez le champ :
-
-| Champ | Valeur  |
-| ----- | ------- |
-| Name  | `my_db` |
-
-Puis, allez dans l'onglet **Connection** et renseignez :
-
-| Champ               | Valeur                        |
-| ------------------- | ----------------------------- |
-| Host name / address | `postgres_container`          |
-| Username            | Valeur de `POSTGRES_USER`     |
-| Password            | Valeur de `POSTGRES_PASSWORD` |
-
-> ⚠️ Le nom du conteneur PostgreSQL (`postgres_container`) doit correspondre au nom ou à l'alias utilisé dans votre configuration Docker/Compose.
-
-Cliquez ensuite sur **Save** pour enregistrer la connexion.
 
 ---
 
