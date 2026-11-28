@@ -25,7 +25,7 @@ def load_data() -> pd.DataFrame:
             raise TypeError("Failed to execute SQL query !")
 
         print("\n=== Data Retrieved from Database ===")
-        print(data)
+        print(data.head())
 
         return data
 
@@ -35,24 +35,20 @@ def load_data() -> pd.DataFrame:
     return pd.DataFrame()
 
 
-def data_standardization(df: pd.DataFrame()) -> pd.DataFrame():
-    """Standardizes the numerical features
-    of a DataFrame using StandardScaler."""
+def data_standardization(df: pd.DataFrame) -> pd.DataFrame:
+    """Z-score standardization"""
 
     try:
         # Standardization
         #
-        sc = StandardScaler()
-        scaled = sc.fit_transform(df)
-        X = pd.DataFrame(scaled, columns=df.columns)
+        standardized_df = df.apply(
+            lambda x: (x - x.mean()) / x.std()
+        )
 
         print("\n=== Standardized Data ===")
-        print(X)
+        print(standardized_df.head())
 
-        if not visualize_distribution(X):
-            raise TypeError("Failed to visualize data.")
-
-        return X
+        return standardized_df
 
     except Exception as e:
         print(f"Error [data_standardization()]: {e}")
@@ -119,9 +115,9 @@ def main() -> None:
         if (data := load_data()).empty:
             return
 
-        df = data[["frequency", "monetary"]]
+        df = data.iloc[:, 1:]
         print("\n=== Selected Features ===")
-        print(df)
+        print(df.head())
 
         # ----- Step 2: Standardize data -----
         #
