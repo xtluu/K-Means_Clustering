@@ -82,14 +82,16 @@ def elbow_metrics(X: pd.DataFrame, K: range) -> list:
             kmeanModel = KMeans(n_clusters=k, random_state=42).fit(X)
 
             centroid = kmeanModel.cluster_centers_
-            distances = cdist(
+            distances = np.min(cdist(
                 X, centroid, 'euclidean'
-            )
-            distances_min = np.min(distances, axis=1)
+            ), axis=1)
             n = X.shape[0]
+            
+            inertia = sum(distances**2)
+            distortion = inertia / n
 
-            distortions.append(sum(distances_min**2) / n)
-            inertias.append(kmeanModel.inertia_)
+            inertias.append(inertia)
+            distortions.append(distortion)
 
             mapping1[k] = distortions[-1]
             mapping2[k] = inertias[-1]

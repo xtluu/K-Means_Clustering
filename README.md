@@ -136,6 +136,7 @@ Les résultats permettent notamment de :
 ## 📚 Documentation
 
 - https://www.geeksforgeeks.org/elbow-method-for-optimal-value-of-k-in-kmeans/
+- https://medium.com/@abolarinwaotun/major-metrics-used-in-clustering-analysis-understanding-the-key-differences-between-inertia-75f739fd2b36
 - https://www.youtube.com/watch?v=GZj6ikx8PAc&t=321s
 - https://www.w3schools.com/python/python_ml_k-means.asp
 - https://www.geeksforgeeks.org/python/matplotlib-pyplot-axvline-in-python/
